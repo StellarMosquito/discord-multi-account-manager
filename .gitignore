@@ -1,0 +1,21 @@
+# everything off by default, only what we ship gets through
+*
+
+# the actual published bits
+!src/
+!src/**
+!README.md
+!LICENSE
+!.gitignore
+!.editorconfig
+!docs/
+!docs/**
+
+# build junk stays out
+src/**/bin/
+src/**/obj/
+src/**/.vs/
+src/**/*.user
+
+# tests live in dev only, not shipping them
+src/ProfileDesk.Core.Tests/
