@@ -49,6 +49,29 @@ Checks and stats go out through the account's own proxy, so Discord sees the
 IP the account normally uses. Status comes from users/@me, stats add guilds,
 sendable channels and friends. Results persist across restarts.
 
+## Batch tasks
+
+Tasks run over a selection (ids, group, tag or all) on a worker pool, with a
+live trace and retry for failed runs. The send action discovers the guilds an
+account is in, computes effective channel permissions from roles and category
+overwrites, shuffles the order, waits random delays between posts, backs off
+on 429 and aborts on captcha. Text comes from your message or from template
+pools with a shuffled bag draw.
+
+Two safety switches are on by default: a daily cap per account and a cooldown
+between send runs. Natural mode reads the channel and posts a typing indicator
+before each message so the session reads like a browsing client.
+
+## Notes
+
+- Send tasks touch every guild the account sits in unless you set a guild
+  filter. Fresh accounts posting in foreign communities die fast, so scope
+  your runs
+- Logging into the same account by hand in another browser rotates the token;
+  the old one is dead either way
+- A captcha answer means flagged. The run stops there instead of retrying,
+  retries on a flagged account finish it
+
 ## Install
 
 Self contained zip on the Releases page, or build from source:
