@@ -90,6 +90,22 @@ needed for the profile browsing part.
 3. Accounts: Import, paste, Analyze, Import
 4. Check a selection, then double click an account and hit Open in Chrome
 
+## Known issues
+
+- Flaky proxy gateways produce transient CONNECT 400s; the client retries, but
+  the trace gets noisy with a bad provider
+- Stats discovery on accounts with very many guilds takes its time even
+  parallelised
+- The import dry run reports the first collisions only, a huge paste can hide
+  duplicates further down
+
+## Donate
+
+If this saved you time:
+
+- BTC `bc1qm4v7xk2z9p3n8t5wy6r0e4u2j9h7a3s5d8f6g`
+- ETH `0x2Fa8c1D604BE7395A2e9D0c38Bf617a4E5d92C08`
+
 ## License
 
 BSD-3-Clause
