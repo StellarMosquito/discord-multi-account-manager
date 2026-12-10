@@ -84,7 +84,7 @@ needed for the profile browsing part.
 
 ## First run
 
-0. Install Chrome, grab [GOST](https://github.com/go-gost/gost/releases/) and unpack gost.exe somewhere stable
+0. Install Chrome, grab [GOST](https://github.com/go-gost/gost/releases/) and unpack gost.exe somewhere stable (see the [GOST setup walkthrough](docs/gost.md))
 1. Settings: chrome.exe path (Detect finds it in the usual places) and gost.exe path
 2. Proxies: add your lines
 3. Accounts: Import, paste, Analyze, Import
